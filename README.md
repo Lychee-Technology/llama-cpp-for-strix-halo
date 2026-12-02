@@ -48,7 +48,7 @@ When this repository was created in January 2026, `llama.cpp` was one of the few
 - **Hardware-targeted Linux `x86_64` binaries:** Built specifically for AMD Strix Halo (`gfx1151`) and Zen 5 (`-march=znver5 -mtune=znver5`, AVX-512).
 - **Unified-memory-aware HIP configuration:** Compiles with `GGML_HIP=ON` and `GGML_HIP_UMA=ON` so HIP can allocate unified memory on Strix Halo APUs.
 - **Workarounds for known `gfx1151` regressions:** Sets `GGML_HIP_ROCWMMA_FATTN=OFF` and `-mllvm --amdgpu-unroll-threshold-local=600` in CI builds (see [Build Optimizations](docs/build-optimizations.md)).
-- **Multiple ROCm build variants:** Publishes separate archives for ROCm `7.14.1`, `10.1.0`, and `10.2.0` from each release tag.
+- **Multiple ROCm build variants:** Publishes separate archives for ROCm `7.14.1` and `10.2.0` from each release tag.
 - **Upstream release tracking:** Mirrors upstream `b*` rolling tags and `v*` semantic releases via [`bump_llama_cpp.sh`](bump_llama_cpp.sh) and [`llama_cpp_version`](llama_cpp_version).
 
 ---
@@ -76,7 +76,6 @@ The CI workflow runs **compile-only builds** on cloud runners without Strix Halo
 | **GPU ISA** | `gfx1151` (AMD Strix Halo) | Build target (CI-verified) | Compiled with `GPU_TARGETS=gfx1151` and `AMDGPU_TARGETS=gfx1151` |
 | **CPU ISA** | Zen 5 (`-march=znver5`, AVX-512) | Build target (CI-verified) | Portable across Zen 5 hosts (`GGML_NATIVE=OFF`) |
 | **ROCm `7.14.1`** | Built via AMD runfile (`core,core-dev,dev-tools`) | Build-verified in CI | Not hardware-tested in CI; requires compatible host ROCm 7.x runtime |
-| **ROCm `10.1.0`** | Built via AMD runfile (`core,core-dev,dev-tools`) | Build-verified in CI | Not hardware-tested in CI; requires compatible host ROCm 10.1 runtime |
 | **ROCm `10.2.0`** | Built via AMD runfile (`core,core-dev,dev-tools`) | Build-verified in CI | Not hardware-tested in CI; requires compatible host ROCm 10.2 runtime |
 | **Linux Distros** | Ubuntu 24.04 (`glibc` baseline) | Build environment | Other modern distros (Fedora, Arch/CachyOS) may work if `glibc` and ROCm runtime are compatible |
 
@@ -90,7 +89,7 @@ Browse available builds on the [Releases page](https://github.com/Lychee-Technol
 
 - **Release tags:** `b<N>` tracks upstream rolling `llama.cpp` builds (e.g., `b12669`); `v<X.Y.Z>` tracks upstream semantic releases. The currently pinned tag is recorded in [`llama_cpp_version`](llama_cpp_version).
 - **Asset naming:** `llama-cpp-<LLAMA_CPP_VER>-rocm-<ROCM_VER>-gfx1151.tar.xz`
-- **Active ROCm matrix:** `7.14.1`, `10.1.0`, `10.2.0` (choose the version matching the ROCm runtime installed on your Linux host).
+- **Active ROCm matrix:** `7.14.1`, `10.2.0` (choose the version matching the ROCm runtime installed on your Linux host).
 
 ### 2. Install Prerequisites
 
@@ -104,7 +103,7 @@ Before running the binaries, ensure your Linux host has:
 
    Log out and back in (or reboot) for group changes to take effect. Verify with `groups`.
 
-2. **ROCm user-space runtime:** Install the ROCm runtime matching your selected tarball (`7.14.1`, `10.1.0`, or `10.2.0`). You do **not** need the full ROCm compiler SDK just to run prebuilt binaries, only the runtime libraries and driver support. Follow AMD's official [ROCm Linux installation guide](https://rocm.docs.amd.com/projects/install-on-linux/en/latest/install/install-methods/package-manager-index.html) for your distribution, or AMD's ROCm runfile/tarball installers if using ROCm 10.x.
+2. **ROCm user-space runtime:** Install the ROCm runtime matching your selected tarball (`7.14.1` or `10.2.0`). You do **not** need the full ROCm compiler SDK just to run prebuilt binaries, only the runtime libraries and driver support. Follow AMD's official [ROCm Linux installation guide](https://rocm.docs.amd.com/projects/install-on-linux/en/latest/install/install-methods/package-manager-index.html) for your distribution, or AMD's ROCm runfile/tarball installers if using ROCm 10.x.
 
 3. **Extraction tools:** Ensure `tar` and `xz` (`xz-utils` on Debian/Ubuntu, `xz` on Fedora/Arch) and `curl` are installed.
 

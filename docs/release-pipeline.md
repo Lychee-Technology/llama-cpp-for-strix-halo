@@ -6,7 +6,7 @@ Upstream tracking is maintainer-triggered (there is no scheduled cron job in Git
 flowchart LR
     A["Upstream ggml-org/llama.cpp Release (b* or v*)"] --> B["Maintainer runs ./bump_llama_cpp.sh"]
     B --> C["Updates llama_cpp_version, commits, and pushes Git tag"]
-    C --> D["GitHub Actions: Build Matrix (ROCm 7.14.1, 10.1.0, 10.2.0)"]
+    C --> D["GitHub Actions: Build Matrix (ROCm 7.14.1, 10.2.0)"]
     D --> E["Packages build/bin/*.tar.xz"]
     E --> F["GitHub Release published"]
 ```
